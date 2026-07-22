@@ -79,13 +79,20 @@ public class Tests : Program
 
             await Page.ClickAsync("#saveBasicDetailsBtn");
 
+            await Page.Locator("#editBasicDetailsForm").WaitForAsync(new LocatorWaitForOptions
+            {
+               State = WaitForSelectorState.Hidden,
+               Timeout = 3000 
+            });
+
+            await Expect(Page.Locator("span.mod-date-val")).ToHaveTextAsync("Today");
+
             await Page.ScreenshotAsync(new PageScreenshotOptions
             {
                 Path = "test.jpg",
                 FullPage = true
             });
-
-            Assert.Pass();
+            
         }
         catch (System.Exception)
         {
